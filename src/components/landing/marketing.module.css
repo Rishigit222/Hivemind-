@@ -1,0 +1,83 @@
+/* Homepage only. Shared scenery, theme and authentication styles are unchanged. */
+.hero.hero {
+  min-height: max(650px, 100svh);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  align-items: center;
+  padding: 112px 5vw 30px;
+  box-sizing: border-box;
+}
+.heroInner { width: min(100%, 920px); text-align: center; padding: 36px 0 60px; }
+.hero.hero h1 { font-size: clamp(44px, 6.5vw, 90px); line-height: 1.04; margin: 24px 0 20px; }
+.lead { max-width: 570px; margin: 0 auto; font-size: clamp(17px, 1.7vw, 21px); line-height: 1.65; color: var(--muted); text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 30px auto 0; }
+.secondary.secondary { min-height: 52px; padding: 14px 25px; font-size: 15px; font-weight: 700; }
+.secondary { gap: 10px; backdrop-filter: blur(16px); }
+
+
+
+.heroFoot { width: 100%; max-width: 1180px; display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; color: var(--ink); }
+.heroFoot > span { width: fit-content; padding: 8px 12px; background: var(--glass); border: 1px solid var(--line); border-radius: 10px; font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.heroFoot > span:last-child { justify-self: end; }
+.heroFoot a { display: flex; align-items: center; gap: 10px; border-radius: 100px; padding: 11px 18px; font-size: 12px; font-weight: 650; color: var(--ink); background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(12px); }
+.heroFoot a:hover { background: var(--surface); }
+.experience.experience { padding-top: 42px; padding-bottom: 16px; }
+.how.how { padding-top: 18px; padding-bottom: 36px; }
+.sectionIntro.sectionIntro { margin-bottom: 32px; }
+.preview { border-radius: 24px; border: 1px solid var(--line); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+.previewTop, .previewBottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 15px 22px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .09em; }
+.previewTop { border-bottom: 1px solid var(--line); }
+.previewBottom { border-top: 1px solid var(--line); }
+.previewTop i, .previewBottom i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 7px; }
+.demoTag { padding: 5px 10px; border-radius: 100px; background: var(--accent-soft); color: var(--ink); letter-spacing: 0; font-weight: 600; }
+.previewBody { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; padding: 18px; }
+.mapPanel { min-width: 0; border-radius: 17px; background: var(--card); border: 1px solid var(--line); padding: 15px; }
+.mapHeading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 650; margin-bottom: 13px; }
+.map { display: block; width: 100%; height: auto; color: var(--accent); }
+.mapQuestion { color: var(--ink); font-size: 14px; line-height: 1.5; font-weight: 600; margin: 14px 0 0; }
+.sidePanel { display: flex; flex-direction: column; min-width: 0; gap: 11px; }
+.playerCard, .revealCard { padding: 15px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); }
+.playerCard { display: grid; gap: 10px; }
+.playerCard > div { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; }
+.playerCard > span { color: var(--muted); font-size: 12px; }
+.playerA, .playerB { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; font-size: 13px; color: #fff; background: #236fa4; font-weight: 750; }
+.playerB { background: #986f31; }
+.revealCard { flex: 1; background: var(--accent-soft); color: var(--accent); display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.revealCard strong { color: var(--ink); font-size: 17px; }
+.revealCard p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0; }
+.previewNote { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 14px 0 0; }
+.step.step { min-height: 196px; }
+.stepIndex { display: inline-flex; background: var(--accent-soft); color: var(--accent); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; margin-bottom: 24px; }
+.closing.closing { margin-bottom: 40px; }
+@media (max-width: 800px) {
+  .hero.hero { padding-top: 100px; min-height: max(620px, 100svh); }
+  .hero.hero h1 { font-size: clamp(38px, 8vw, 66px); }
+  .heroFoot { grid-template-columns: 1fr; justify-items: center; }
+  .heroFoot > span { display: none; }
+  .previewBody { grid-template-columns: 1fr; }
+  .sidePanel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .revealCard { grid-column: 1 / -1; }
+  .step.step { min-height: auto; }
+}
+@media (max-width: 460px) {
+  .hero.hero { padding-inline: 16px; padding-top: 88px; padding-bottom: 20px; }
+  .heroInner { padding-top: 20px; padding-bottom: 34px; }
+  .hero.hero h1 { font-size: clamp(34px, 9.4vw, 43px); }
+  .lead { font-size: 16px; }
+  .secondary.secondary { min-height: 48px; padding: 12px 18px; font-size: 13px; }
+
+  .previewBody { padding: 10px; gap: 10px; }
+  .mapPanel { padding: 10px; }
+  .previewTop, .previewBottom { padding: 12px; font-size: 9px; }
+  .playerCard, .revealCard { padding: 11px; }
+}
+
+/* Keep both account actions in the header, even on a phone. Scope to home only. */
+@media (max-width: 620px) {
+  main:has(> .hero) > header nav { flex-wrap: wrap; justify-content: center; }
+  main:has(> .hero) > header nav > div:last-child > a:first-of-type {
+    display: inline-flex; align-items: center; min-height: 40px; padding-inline: 5px; font-size: 12px;
+  }
+  .hero.hero { padding-top: 142px; }
+}

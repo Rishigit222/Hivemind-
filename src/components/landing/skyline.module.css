@@ -174,3 +174,17 @@
 @media (prefers-reduced-motion: reduce) {
   .shell, .shell *, .shell *::before, .shell *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Real navigation actions, shared by home and the authenticated workspace. */
+.heroActions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; }
+.heroActions .navCta,.heroActions .outlineCta { min-height:48px; padding:12px 20px; font-size:14px; }
+.outlineCta { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:100px; background:var(--surface); color:var(--ink); font-weight:650; }
+.outlineCta:hover { border-color:var(--accent); color:var(--accent); }
+.navSignIn { color:var(--ink); font-size:13px; font-weight:650; white-space:nowrap; }
+.navSignIn:hover { color:var(--accent); }
+@media(max-width:620px){.navSignIn{display:none;}}
+@media(max-width:365px){.brand{font-size:18px}.brand svg{width:24px;height:24px}.navCta{padding-inline:9px}.themeToggle span{width:23px;height:23px}}
+
+/* Workspace navigation occupies its own layout space; it never covers form fields or maps. */
+.workspaceHeader{position:relative;inset:auto;padding-bottom:12px}
+@media(max-width:620px){.workspaceHeader .nav{flex-wrap:wrap;justify-content:center;border-radius:22px}.workspaceHeader .navActions{flex-wrap:wrap;justify-content:center}.workspaceHeader .navSignIn{display:inline-flex}}

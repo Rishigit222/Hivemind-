@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
 import styles from "./skyline.module.css";
 
@@ -41,7 +42,7 @@ function changeTheme(theme: Theme) {
   window.dispatchEvent(new Event(EVENT));
 }
 
-export default function LandingShell({ children }: { children: ReactNode }) {
+export default function LandingShell({ children, signedIn = false, workspace = false }: { children: ReactNode; signedIn?: boolean; workspace?: boolean }) {
   const theme = useSyncExternalStore(subscribe, getTheme, serverTheme);
   const night = theme === "night";
 
@@ -64,9 +65,9 @@ export default function LandingShell({ children }: { children: ReactNode }) {
         <div className={styles.stars} />
         <div className={styles.moon} />
       </div>
-      <header className={styles.header}>
+      <header className={`${styles.header} ${workspace ? styles.workspaceHeader : ""}`}>
         <nav className={styles.nav} aria-label="Main navigation">
-          <a className={styles.brand} href="#top" aria-label="Hivemind home">
+          <Link className={styles.brand} href="/" aria-label="Hivemind home">
             <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 2.5 35 11v18l-15 8.5L5 29V11L20 2.5Z" stroke="currentColor" strokeWidth="1.7" />
               <path d="M10 11v7l10 9 10-9v-7M20 27v6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
@@ -75,10 +76,15 @@ export default function LandingShell({ children }: { children: ReactNode }) {
               <circle cx="20" cy="27" r="3.2" fill="currentColor" />
             </svg>
             <span>hivemind<span className={styles.brandDot}>.</span></span>
-          </a>
+          </Link>
           <div className={styles.navLinks}>
-            <a href="#experience">Experience</a>
-            <a href="#how-it-works">How it works</a>
+            {workspace ? <>
+              <Link href="/">Home</Link>
+              <Link href="/duo">Duo rooms</Link>
+            </> : <>
+              <a href="#experience">Experience</a>
+              <a href="#how-it-works">How it works</a>
+            </>}
           </div>
           <div className={styles.navActions}>
             <button
@@ -100,7 +106,8 @@ export default function LandingShell({ children }: { children: ReactNode }) {
                 </svg>
               </span>
             </button>
-            <a className={styles.navCta} href="#get-started">Get started <span aria-hidden="true">↗</span></a>
+            <Link className={styles.navSignIn} href={signedIn ? "/auth" : "/auth?mode=signin"}>{signedIn ? "Account" : "Sign in"}</Link>
+            <Link className={styles.navCta} href={signedIn ? "/duo" : "/auth"}>{signedIn ? "Workspace" : "Get started"} <span aria-hidden="true">↗</span></Link>
           </div>
         </nav>
       </header>

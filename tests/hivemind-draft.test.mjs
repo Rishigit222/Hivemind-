@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseDraft,summarizeDraft,cleanDraft} from '../src/lib/hivemind/draft.mjs';
+const empty=()=>({revision:0,blue:Array(5).fill(''),red:Array(5).fill(''),bans:Array(10).fill(''),note:''});
+test('valid empty draft and independent array copies',()=>{const input=empty();const d=parseDraft(input);d.blue[0]='Ahri';assert.equal(input.blue[0],'');assert.equal(summarizeDraft(d).filled,1);});
+test('reject malformed revisions and array lengths',()=>{for(const v of [null,-1,1.2,NaN,'1'])assert.throws(()=>parseDraft({...empty(),revision:v}));assert.throws(()=>parseDraft({...empty(),blue:[]}));});
+test('reject non-string and overlong fields',()=>{for(const name of [null,42,'x'.repeat(41),'a\nb'])assert.throws(()=>parseDraft({...empty(),blue:[name,'','','','']}));assert.throws(()=>parseDraft({...empty(),note:'x'.repeat(501)}));});
+test('duplicate picks are case and whitespace insensitive',()=>{const d=empty();d.blue[0]=' Ahri ';d.red[0]='ahri';assert.deepEqual(summarizeDraft(d).duplicates,['ahri']);assert.throws(()=>cleanDraft(d));});
+test('bans cannot duplicate picks or other bans',()=>{const d=empty();d.blue[0]='Jinx';d.bans[2]='JINX';d.bans[5]='jinx';assert.deepEqual(summarizeDraft(d).duplicates,['jinx']);assert.throws(()=>cleanDraft(d));});
+test('complete lineup is ready without requiring bans',()=>{const d=empty();d.blue=['Ornn','Vi','Ahri','Jinx','Braum'];d.red=['Gnar','Lee Sin','Orianna','Ashe','Leona'];assert.equal(summarizeDraft(d).ready,true);assert.equal(summarizeDraft(d).filled,10);});
+test('cleanup trims without mutating original or revision',()=>{const d=empty();d.revision=3;d.red[0]=' Gnar ';d.note=' hello ';const out=cleanDraft(d);assert.equal(out.red[0],'Gnar');assert.equal(out.note,'hello');assert.equal(out.revision,3);assert.equal(d.red[0],' Gnar ');});
